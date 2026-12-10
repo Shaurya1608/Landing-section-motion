@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halden — All-in-One CRM for Sales Teams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --blue: #2b8bf2;
+      --blue-hover: #1f78dc;
+      --ink: #14161c;
+      --muted: #7b7f8a;
+      --hairline: #e6e7ea;
+      --paper: #ffffff;
+      --backdrop: #bdbdbd;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+      --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--backdrop);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    img, canvas {
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* White paper sheet centred on #bdbdbd backdrop with 6px frame */
+    .page-sheet {
+      max-width: 1480px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 6px;
+      overflow-x: clip;
+    }
+
+    .serif-display {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: 'wght' 340, 'opsz' 60;
+    }
+
+    /* ============================================================
+       1. HERO SECTION
+       ============================================================ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(440px, 46.6vw, calc(100svh - 12px));
+      background-color: #3f7fd4;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .tear-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
+
+    /* Nav Overlay */
+    .hero-nav {
+      position: absolute;
+      top: 16px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hero-nav > * {
+      pointer-events: auto;
+    }
+
+    .brand-bar {
+      width: min(344px, 56vw);
+      height: 52px;
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 3px 3px 16px;
+      cursor: default;
+      box-shadow: 0 8px 28px rgba(20, 22, 28, 0.08);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .brand-glyph {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .menu-btn {
+      width: 46px;
+      height: 46px;
+      background: var(--blue);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 0.28s var(--ease);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: #ffffff;
+      transition: transform 0.32s var(--ease);
+    }
+
+    .menu-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .menu-btn:hover span:first-child {
+      transform: translateY(-2px);
+    }
+
+    .menu-btn:hover span:last-child {
+      transform: translateY(2px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .signin-link {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.18);
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .signin-link:hover {
+      opacity: 0.78;
+    }
+
+    .btn-primary {
+      height: 52px;
+      padding: 0 32px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      white-space: nowrap;
+      transition: background-color 0.28s var(--ease), transform 0.28s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .tear-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.92;
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      white-space: nowrap;
+    }
+
+    .tear-hint.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 6px);
+    }
+
+    /* ============================================================
+       2. INTRO & ENDLESS LOGO STRIP
+       ============================================================ */
+    .intro-section {
+      padding: clamp(54px, 7vw, 102px) 24px clamp(46px, 5.8vw, 84px);
+      text-align: center;
+    }
+
+    .proof-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    .proof-line {
+      flex: 1;
+      height: 1px;
+      max-width: 150px;
+    }
+
+    .proof-line.left {
+      background: linear-gradient(to right, transparent, var(--hairline));
+    }
+
+    .proof-line.right {
+      background: linear-gradient(to left, transparent, var(--hairline));
+    }
+
+    .proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .avatar-stack {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094139_ba6408ec-3977-49ad-bba9-e0e20f5f557a.png&w=200&q=85');
+      background-size: 204% 204%;
+      background-repeat: no-repeat;
+      box-shadow: 0 1px 4px rgba(20, 22, 28, 0.12);
+      margin-left: -6px;
+      opacity: 0;
+      transform: scale(0.45);
+      transition: opacity 0.5s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .mini-avatar:first-child {
+      margin-left: 0;
+    }
+
+    .mini-avatar.a0 { background-position: 0% 0%; }
+    .mini-avatar.a1 { background-position: 100% 0%; }
+    .mini-avatar.a2 { background-position: 0% 100%; }
+    .mini-avatar.a3 { background-position: 100% 100%; }
+
+    .proof-row.in-view .mini-avatar {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .proof-row.in-view .mini-avatar:nth-child(1) { transition-delay: 0.05s; }
+    .proof-row.in-view .mini-avatar:nth-child(2) { transition-delay: 0.13s; }
+    .proof-row.in-view .mini-avatar:nth-child(3) { transition-delay: 0.21s; }
+    .proof-row.in-view .mini-avatar:nth-child(4) { transition-delay: 0.29s; }
+
+    .proof-divider {
+      width: 1px;
+      height: 15px;
+      background: var(--hairline);
+    }
+
+    .proof-text {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .intro-headline {
+      font-size: clamp(40px, 4.7vw, 68px);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-top: 0.09em;
+      padding-bottom: 0.09em;
+      margin-top: -0.07em;
+    }
+
+    .line-mask-inner {
+      display: block;
+      transform: translateY(108%);
+      transition: transform 1s var(--ease);
+    }
+
+    .mask-trigger.in-view .line-mask:nth-child(1) .line-mask-inner {
+      transform: translateY(0%);
+    }
+
+    .mask-trigger.in-view .line-mask:nth-child(2) .line-mask-inner {
+      transform: translateY(0%);
+      transition-delay: 90ms;
+    }
+
+    /* Full-bleed Logo Marquee Strip (negates 6px sheet padding so it spans full sheet edge-to-edge) */
+    .logo-strip {
+      margin: 0 -6px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .logo-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-33.333333%, 0, 0); }
+    }
+
+    .logo-cell {
+      width: 224.5px;
+      height: 67px;
+      border-right: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 0.28s var(--ease), background-color 0.28s var(--ease);
+      cursor: default;
+    }
+
+    .logo-cell:hover {
+      color: var(--ink);
+      background: #f6f7f9;
+    }
+
+    .logo-cell svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .wm-orbita { font-weight: 400; font-size: 18px; letter-spacing: -0.02em; }
+    .wm-quillhub { font-weight: 600; font-size: 17.5px; letter-spacing: -0.03em; }
+    .wm-bascule { font-weight: 500; font-size: 18px; letter-spacing: -0.02em; }
+    .wm-tessera { font-family: var(--serif); font-weight: 400; font-size: 21px; letter-spacing: -0.02em; }
+    .wm-monorow { font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .wm-interlock { font-weight: 500; font-size: 12.5px; letter-spacing: 0.22em; text-transform: uppercase; }
+    .wm-clove { font-weight: 500; font-size: 19px; letter-spacing: -0.03em; }
+
+    /* ============================================================
+       3. FEATURES SECTION
+       ============================================================ */
+    .features-section {
+      padding: clamp(70px, 10.4vw, 150px) clamp(18px, 4.4vw, 64px) clamp(70px, 9vw, 132px);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: clamp(32px, 4.8vw, 72px);
+    }
+
+    .features-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .features-right {
+      width: 43.5%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* Staggered Scroll Entrance */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .features-section.in-view .reveal-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .features-section.in-view .d1 { transition-delay: 0ms; }
+    .features-section.in-view .d2 { transition-delay: 70ms; }
+    .features-section.in-view .d3 { transition-delay: 140ms; }
+    .features-section.in-view .d4 { transition-delay: 210ms; }
+    .features-section.in-view .d5 { transition-delay: 280ms; }
+
+    /* Solid Blue Tab Bar */
+    .tab-bar {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      height: 52px;
+      background: var(--blue);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: 0;
+    }
+
+    .tab-slab {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      height: calc(100% - 12px);
+      background: #ffffff;
+      border-radius: 0;
+      transition: transform 0.55s var(--ease);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tab-progress {
+      position: absolute;
+      bottom: 2px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      height: 2px;
+      pointer-events: none;
+      z-index: 2;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .tab-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 3;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.01em;
+      transition: color 0.35s var(--ease);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+    }
+
+    /* Swapping Copy Block */
+    .tab-copy-wrap {
+      margin-top: clamp(32px, 4vw, 56px);
+      margin-bottom: clamp(36px, 4.5vw, 64px);
+      transition: opacity 0.32s var(--ease), transform 0.36s var(--ease), filter 0.32s var(--ease);
+    }
+
+    .tab-copy-wrap.is-swapping {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+    }
+
+    .feature-heading {
+      font-size: clamp(34px, 3.75vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 8.7em;
+      color: var(--ink);
+    }
+
+    .feature-para {
+      margin-top: 18px;
+      font-size: 17.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 27.5em;
+    }
+
+    /* 2x2 Feature Items Grid pinned to bottom */
+    .feature-items-grid {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 32px;
+      max-width: 560px;
+      transition: opacity 0.32s var(--ease), transform 0.36s var(--ease);
+    }
+
+    .feature-items-grid.is-swapping {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .f-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .f-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .f-label {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .f-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    /* Right Image Collage & Floating Glass Chart Card */
+    .collage-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: clamp(340px, 37.5vw, 540px);
+      overflow: hidden;
+      border-radius: 0;
+      background: #cfd7e3;
+    }
+
+    .collage-img {
+      position: absolute;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+
+    .chart-perspective {
+      position: absolute;
+      top: clamp(16px, 2.4vw, 30px);
+      right: clamp(16px, 2.4vw, 30px);
+      width: 54%;
+      max-width: 340px;
+      min-width: 215px;
+      perspective: 900px;
+      z-index: 5;
+    }
+
+    .glass-chart-card {
+      background: rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 22px 48px rgba(20, 22, 28, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    .chart-inner {
+      background: #ffffff;
+      border-radius: 7px;
+      padding: 16px 14px 12px;
+      position: relative;
+    }
+
+    .chart-plot {
+      position: relative;
+      height: 138px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      align-items: end;
+      padding-top: 12px;
+    }
+
+    .chart-guide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 60%;
+      border-bottom: 1.5px dashed rgba(20, 22, 28, 0.16);
+      z-index: 4;
+      pointer-events: none;
+      transition: bottom 0.75s var(--ease);
+    }
+
+    .chart-guide-line-white {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1.5px;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.75);
+      mix-blend-mode: overlay;
+    }
+
+    .chart-pill-tag {
+      position: absolute;
+      left: 0;
+      bottom: 5px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 5px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(43, 139, 242, 0.32);
+      white-space: nowrap;
+    }
+
+    .bar-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bar-fill {
+      width: 100%;
+      height: 50%;
+      background: #eef0f4;
+      border-radius: 6px;
+      position: relative;
+      transition: height 0.9s var(--ease), background-color 0.4s var(--ease);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+
+    .bar-col.is-highlight .bar-fill {
+      background: var(--blue);
+      box-shadow: 0 6px 16px rgba(43, 139, 242, 0.28);
+    }
+
+    .bar-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+    }
+
+    .bar-dash {
+      width: 10px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+    }
+
+    .bar-col.is-highlight .bar-dot,
+    .bar-col.is-highlight .bar-dash {
+      opacity: 1;
+    }
+
+    .chart-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-top: 9px;
+      text-align: center;
+    }
+
+    .chart-day {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.3s var(--ease);
+    }
+
+    .chart-day.is-highlight {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       4. NIGHT BAND & FOOTER
+       ============================================================ */
+    .night-band {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 31vw, 460px);
+      background-color: #162238;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .night-overlay {
+      position: absolute;
+      inset: 0;
+      padding: clamp(24px, 3.6vw, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .night-headline {
+      font-size: clamp(36px, 4.4vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow: 0 2px 18px rgba(10, 16, 30, 0.25);
+    }
+
+    .night-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .night-copy {
+      font-size: clamp(15px, 1.18vw, 17.5px);
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 30em;
+      text-shadow: 0 1px 14px rgba(10, 16, 30, 0.35);
+    }
+
+    .btn-white-cta {
+      pointer-events: auto;
+      height: 52px;
+      padding: 0 32px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      flex-shrink: 0;
+      transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
+    }
+
+    .btn-white-cta:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .site-footer {
+      padding: 20px clamp(14px, 2.4vw, 36px) 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       5. RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 860px) {
+      .signin-link {
+        display: none;
+      }
+
+      .brand-bar {
+        height: 46px;
+        padding: 3px 3px 3px 13px;
+      }
+
+      .menu-btn {
+        width: 40px;
+        height: 40px;
+      }
+
+      .btn-primary,
+      .btn-white-cta {
+        height: 46px;
+        padding: 0 22px;
+        font-size: 15px;
+      }
+
+      .logo-cell {
+        width: 170px;
+      }
+
+      .features-section {
+        flex-direction: column;
+      }
+
+      .features-right {
+        order: -1;
+        width: 100%;
+      }
+
+      .tab-bar {
+        max-width: 100%;
+      }
+
+      .night-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-bar {
+        width: min(196px, 50vw);
+      }
+
+      .btn-primary {
+        padding: 0 16px;
+        font-size: 14px;
+      }
+
+      .tab-btn {
+        font-size: 12.5px;
+      }
+
+      .feature-items-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .chart-perspective {
+        width: 66%;
+        min-width: 195px;
+        top: 12px;
+        right: 12px;
+      }
+
+      .proof-text {
+        font-size: 14.5px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .line-mask-inner,
+      .reveal-up,
+      .mini-avatar {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-sheet">
+    <!-- ============================================================
+         1. HERO SECTION (Torn-Paper Sky + Baroque Painting + Hand)
+         ============================================================ -->
+    <section class="hero" id="heroSection">
+      <canvas class="tear-canvas" id="heroCanvas" aria-label="Interactive torn paper sky"></canvas>
+
+      <header class="hero-nav">
+        <div class="brand-bar">
+          <a href="#heroSection" class="brand-link">
+            <svg class="brand-glyph" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 17C3 9.268 9.268 3 17 3" stroke="#2b8bf2" stroke-width="3.2" stroke-linecap="butt" />
+              <rect x="13" y="13" width="4" height="4" fill="#14161c" />
+            </svg>
+            <span class="brand-name">Halden</span>
+          </a>
+          <button type="button" class="menu-btn" aria-label="Open menu">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#featuresSection" class="signin-link">Sign In</a>
+          <a href="#nightSection" class="btn-primary">Contact Sales</a>
+        </div>
+      </header>
+
+      <div class="tear-hint" id="tearHint">Move to tear the sky</div>
+    </section>
+
+    <!-- ============================================================
+         2. INTRO & ENDLESS LOGO STRIP
+         ============================================================ -->
+    <section class="intro-section">
+      <div class="proof-row" id="proofRow">
+        <span class="proof-line left" aria-hidden="true"></span>
+        <div class="proof-pill">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="mini-avatar a0"></span>
+            <span class="mini-avatar a1"></span>
+            <span class="mini-avatar a2"></span>
+            <span class="mini-avatar a3"></span>
+          </div>
+          <span class="proof-divider" aria-hidden="true"></span>
+          <span class="proof-text">Used by 1,000+ sales teams</span>
+        </div>
+        <span class="proof-line right" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="intro-headline serif-display mask-trigger" id="introHeadline">
+        <span class="line-mask"><span class="line-mask-inner">All-in-One CRM</span></span>
+        <span class="line-mask"><span class="line-mask-inner">for Sales Teams</span></span>
+      </h1>
+    </section>
+
+    <div class="logo-strip" aria-label="Customer logos">
+      <div class="logo-track" id="logoTrack">
+        <!-- Populated with 3 seamless copies in JS -->
+      </div>
+    </div>
+
+    <!-- ============================================================
+         3. FEATURES SECTION
+         ============================================================ -->
+    <section class="features-section" id="featuresSection">
+      <div class="features-left">
+        <div class="tab-bar reveal-up d1" id="tabBar" role="tablist" aria-label="CRM capabilities">
+          <div class="tab-slab" id="tabSlab"></div>
+          <div class="tab-progress" id="tabProgress">
+            <div class="tab-progress-fill" id="tabProgressFill"></div>
+          </div>
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="0">Outreach</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="1">Automation</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="2">Analytics</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="3">Integrations</button>
+        </div>
+
+        <div class="tab-copy-wrap reveal-up d2" id="tabCopyWrap">
+          <h2 class="feature-heading serif-display" id="featureHeading">
+            Enhanced your team productivity
+          </h2>
+          <p class="feature-para" id="featurePara">
+            Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.
+          </p>
+        </div>
+
+        <div class="feature-items-grid reveal-up d3" id="featureItemsGrid">
+          <div class="f-item">
+            <svg class="f-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 15L8 10L11.5 13.5L17 7M17 7H12.5M17 7V11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            </svg>
+            <div>
+              <div class="f-label" data-flabel="0">Insights</div>
+              <div class="f-desc">Small description in here</div>
+            </div>
+          </div>
+
+          <div class="f-item">
+            <svg class="f-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 6.5V10L12.6 11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            </svg>
+            <div>
+              <div class="f-label" data-flabel="1">Engagement</div>
+              <div class="f-desc">Small description in here</div>
+            </div>
+          </div>
+
+          <div class="f-item">
+            <svg class="f-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="14" height="12" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M3 8H17M7 12H11" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <div>
+              <div class="f-label" data-flabel="2">Performance</div>
+              <div class="f-desc">Small description in here</div>
+            </div>
+          </div>
+
+          <div class="f-item">
+            <svg class="f-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2.8L12.2 7.4L17.2 8.1L13.6 11.6L14.5 16.6L10 14.2L5.5 16.6L6.4 11.6L2.8 8.1L7.8 7.4L10 2.8Z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div>
+              <div class="f-label" data-flabel="3">Satisfaction</div>
+              <div class="f-desc">Small description in here</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-right reveal-up d4" id="featuresRight">
+        <div class="collage-box" id="collageBox">
+          <img
+            src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094339_21b17037-cb1b-43e1-9e92-030a5e55fb67.png&w=1400&q=88"
+            alt="Classical sandstone statues against cloudy blue sky"
+            class="collage-img"
+            id="collageImg"
+          />
+
+          <div class="chart-perspective reveal-up d5">
+            <div class="glass-chart-card" id="glassChartCard">
+              <div class="chart-inner">
+                <div class="chart-plot" id="chartPlot">
+                  <div class="chart-guide" id="chartGuide" style="bottom: 60%;">
+                    <div class="chart-guide-line-white"></div>
+                    <span class="chart-pill-tag" id="chartTag">Interactions</span>
+                  </div>
+                  <!-- 7 Bars Mon-Sun -->
+                  <div class="bar-col" data-day="Mon"><div class="bar-fill" style="height:14%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                  <div class="bar-col" data-day="Tue"><div class="bar-fill" style="height:56%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                  <div class="bar-col is-highlight" data-day="Wed"><div class="bar-fill" style="height:74%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                  <div class="bar-col" data-day="Thu"><div class="bar-fill" style="height:100%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                  <div class="bar-col" data-day="Fri"><div class="bar-fill" style="height:74%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                  <div class="bar-col" data-day="Sat"><div class="bar-fill" style="height:56%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                  <div class="bar-col" data-day="Sun"><div class="bar-fill" style="height:56%"><span class="bar-dot"></span><span class="bar-dash"></span></div></div>
+                </div>
+                <div class="chart-days" id="chartDays">
+                  <span class="chart-day" data-day-lbl="Mon">Mon</span>
+                  <span class="chart-day" data-day-lbl="Tue">Tue</span>
+                  <span class="chart-day is-highlight" data-day-lbl="Wed">Wed</span>
+                  <span class="chart-day" data-day-lbl="Thu">Thu</span>
+                  <span class="chart-day" data-day-lbl="Fri">Fri</span>
+                  <span class="chart-day" data-day-lbl="Sat">Sat</span>
+                  <span class="chart-day" data-day-lbl="Sun">Sun</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. NIGHT BAND (Daytime Sky Torn to Starry Night)
+         ============================================================ -->
+    <section class="night-band" id="nightSection">
+      <canvas class="tear-canvas" id="nightCanvas" aria-label="Interactive torn day to starry night sky"></canvas>
+
+      <div class="night-overlay">
+        <h2 class="night-headline serif-display mask-trigger" id="nightHeadline">
+          <span class="line-mask"><span class="line-mask-inner">Turn Data Into</span></span>
+          <span class="line-mask"><span class="line-mask-inner">Decisions</span></span>
+        </h2>
+
+        <div class="night-bottom">
+          <p class="night-copy">
+            Every call, email and deal in one place, so the next move is always obvious.
+          </p>
+          <a href="#heroSection" class="btn-white-cta">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. FOOTER
+         ============================================================ -->
+    <footer class="site-footer">
+      <div>&copy; 2026 Halden Labs</div>
+      <div class="footer-links">
+        <a href="#heroSection">Privacy</a>
+        <span>&middot;</span>
+        <a href="#heroSection">Terms</a>
+        <span>&middot;</span>
+        <a href="#heroSection">Status</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = reducedMotionQuery.matches;
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', (e) => {
+          reducedMotion = e.matches;
+        });
+      }
+
+      // ============================================================
+      // 1. ASSETS
+      // ============================================================
+      const URLS = {
+        sky: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88',
+        painting: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093759_e422d95f-ccf0-42a4-ad64-da55c989689a.png&w=2400&q=88',
+        hand: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094238_0cb8b41c-6868-49d6-b48c-0012d95b2932.png&w=900&q=90',
+        stars: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094037_b5fcf34f-3245-4e3e-9e1d-9d2a2d441bf9.png&w=2400&q=88'
+      };
+
+      function loadImage(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      // ============================================================
+      // 2. ENDLESS LOGO STRIP (7 Invented Wordmarks x 3 Copies)
+      // ============================================================
+      const LOGOS_HTML = `
+        <div class="logo-cell"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.3"/><circle cx="13.5" cy="4.5" r="2" fill="currentColor"/></svg><span class="wm-orbita">Orbita</span></div>
+        <div class="logo-cell"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><polygon points="9,4.5 11.2,9 9,13.5 6.8,9" fill="currentColor"/></svg><span class="wm-quillhub">Quillhub</span></div>
+        <div class="logo-cell"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.8" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 12L13.5 6" stroke="currentColor" stroke-width="1.5"/></svg><span class="wm-bascule">Bascule</span></div>
+        <div class="logo-cell"><span class="wm-tessera">tessera</span></div>
+        <div class="logo-cell"><span class="wm-monorow">MONOROW</span></div>
+        <div class="logo-cell"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 4V12M7 4V12M9.5 4V12M11.8 4V12" stroke="currentColor" stroke-width="1.2"/></svg><span class="wm-interlock">INTERLOCK</span></div>
+        <div class="logo-cell"><svg viewBox="0 0 18 18" fill="none"><rect x="2.5" y="6" width="8" height="6" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="7.5" y="6" width="8" height="6" rx="3" stroke="currentColor" stroke-width="1.5"/></svg><span class="wm-clove">clove</span></div>
+      `;
+      const logoTrack = document.getElementById('logoTrack');
+      if (logoTrack) {
+        logoTrack.innerHTML = LOGOS_HTML + LOGOS_HTML + LOGOS_HTML;
+      }
+
+      // ============================================================
+      // 3. INTERSECTION OBSERVERS FOR REVEALS
+      // ============================================================
+      const revealTargets = [
+        document.getElementById('proofRow'),
+        document.getElementById('introHeadline'),
+        document.getElementById('featuresSection'),
+        document.getElementById('nightHeadline')
+      ].filter(Boolean);
+
+      if (reducedMotion) {
+        revealTargets.forEach((el) => el.classList.add('in-view'));
+      } else if ('IntersectionObserver' in window) {
+        const revealIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                revealIO.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.18 }
+        );
+        revealTargets.forEach((el) => revealIO.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('in-view'));
+      }
+
+      // ============================================================
+      // 4. FEATURES TABS, AUTO-ADVANCE & 3D PARALLAX CHART CARD
+      // ============================================================
+      const TAB_DATA = [
+        {
+          heading: 'Enhanced your team productivity',
+          para: 'Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.',
+          labels: ['Insights', 'Engagement', 'Performance', 'Satisfaction'],
+          tag: 'Interactions',
+          bars: [14, 56, 74, 100, 74, 56, 56],
+          highlight: 'Wed',
+          dashed: 60
+        },
+        {
+          heading: 'Automate the busywork away',
+          para: 'Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers.',
+          labels: ['Sequences', 'Reminders', 'Routing', 'Hand-offs'],
+          tag: 'Tasks saved',
+          bars: [40, 48, 62, 70, 96, 30, 22],
+          highlight: 'Fri',
+          dashed: 38
+        },
+        {
+          heading: 'See the whole pipeline clearly',
+          para: 'Live dashboards show where every deal stands and which ones need attention before the week is out.',
+          labels: ['Forecasts', 'Dashboards', 'Win rates', 'Cohorts'],
+          tag: 'Pipeline',
+          bars: [30, 44, 58, 88, 72, 90, 64],
+          highlight: 'Thu',
+          dashed: 50
+        },
+        {
+          heading: 'Plug into the tools you use',
+          para: 'Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet.',
+          labels: ['Calendar', 'Inbox', 'Telephony', 'Billing'],
+          tag: 'Syncs',
+          bars: [52, 92, 66, 60, 78, 36, 44],
+          highlight: 'Tue',
+          dashed: 30
+        }
+      ];
+
+      const tabBar = document.getElementById('tabBar');
+      const tabSlab = document.getElementById('tabSlab');
+      const tabProgress = document.getElementById('tabProgress');
+      const tabProgressFill = document.getElementById('tabProgressFill');
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabCopyWrap = document.getElementById('tabCopyWrap');
+      const featureHeading = document.getElementById('featureHeading');
+      const featurePara = document.getElementById('featurePara');
+      const featureItemsGrid = document.getElementById('featureItemsGrid');
+      const fLabels = Array.from(document.querySelectorAll('[data-flabel]'));
+      const chartGuide = document.getElementById('chartGuide');
+      const chartTag = document.getElementById('chartTag');
+      const barCols = Array.from(document.querySelectorAll('.bar-col'));
+      const dayLbls = Array.from(document.querySelectorAll('[data-day-lbl]'));
+
+      let activeTab = 0;
+      let autoAdvanceEnabled = !reducedMotion;
+      let tabPaused = false;
+      let tabElapsed = 0;
+      const TAB_DURATION = 4.2;
+      let swapTimeout = null;
+
+      function applyChartState(data) {
+        chartGuide.style.bottom = `${data.dashed}%`;
+        chartTag.textContent = data.tag;
+        barCols.forEach((col, i) => {
+          const fill = col.querySelector('.bar-fill');
+          fill.style.transitionDelay = reducedMotion ? '0ms' : `${i * 45}ms`;
+          fill.style.height = `${data.bars[i]}%`;
+          col.classList.toggle('is-highlight', col.dataset.day === data.highlight);
+        });
+        dayLbls.forEach((lbl) => {
+          lbl.classList.toggle('is-highlight', lbl.dataset.dayLbl === data.highlight);
+        });
+      }
+
+      function selectTab(idx, stoppedByUser) {
+        if (stoppedByUser) {
+          autoAdvanceEnabled = false;
+          tabProgressFill.style.transform = 'scaleX(0)';
+        }
+        if (idx === activeTab && !stoppedByUser) return;
+        activeTab = idx;
+        tabElapsed = 0;
+
+        tabSlab.style.transform = `translateX(${idx * 100}%)`;
+        tabProgress.style.transform = `translateX(${idx * 100}%)`;
+        tabBtns.forEach((btn, i) => {
+          const on = i === idx;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+
+        const data = TAB_DATA[idx];
+        applyChartState(data);
+
+        if (reducedMotion) {
+          featureHeading.textContent = data.heading;
+          featurePara.textContent = data.para;
+          fLabels.forEach((el, i) => { el.textContent = data.labels[i]; });
+          return;
+        }
+
+        clearTimeout(swapTimeout);
+        tabCopyWrap.classList.add('is-swapping');
+        featureItemsGrid.classList.add('is-swapping');
+
+        swapTimeout = setTimeout(() => {
+          featureHeading.textContent = data.heading;
+          featurePara.textContent = data.para;
+          fLabels.forEach((el, i) => { el.textContent = data.labels[i]; });
+          tabCopyWrap.classList.remove('is-swapping');
+          featureItemsGrid.classList.remove('is-swapping');
+        }, 230);
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectTab(parseInt(btn.dataset.tab, 10), true);
+        });
+      });
+
+      tabBar.addEventListener('mouseenter', () => { tabPaused = true; });
+      tabBar.addEventListener('mouseleave', () => { tabPaused = false; });
+
+      // Collage & Glass Chart Card Pointer Tilt / Shift
+      const collageBox = document.getElementById('collageBox');
+      const collageImg = document.getElementById('collageImg');
+      const glassChartCard = document.getElementById('glassChartCard');
+
+      if (collageBox && !reducedMotion) {
+        collageBox.addEventListener('pointermove', (e) => {
+          const rect = collageBox.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          collageImg.style.transform = `translate3d(${-nx * 10}px, ${-ny * 10}px, 0)`;
+          glassChartCard.style.transform =
+            `translate3d(${nx * 14}px, ${ny * 14}px, 0) rotateY(${nx * 5}deg) rotateX(${-ny * 5}deg)`;
+        });
+        collageBox.addEventListener('pointerleave', () => {
+          collageImg.style.transform = 'translate3d(0, 0, 0)';
+          glassChartCard.style.transform = 'translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // ============================================================
+      // 5. HAND-WRITTEN WEBGL TORN-PAPER SHADER ENGINE
+      // ============================================================
+      const VERT_SRC = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const FRAG_SRC = `
+        precision highp float;
+        varying vec2 vUv;
+
+        uniform sampler2D uSky;
+        uniform sampler2D uUnder;
+        uniform sampler2D uHand;
+
+        uniform vec2 uRes;
+        uniform float uSkyAspect;
+        uniform float uUnderAspect;
+        uniform float uTime;
+        uniform float uOpen;
+        uniform float uMode;
+        uniform float uHasHand;
+        uniform vec2 uPtr;
+        uniform vec3 uCursor;
+        uniform vec4 uTears[18];
+
+        float hash(vec2 p) {
+          p = fract(p * vec2(127.1, 311.7));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          float a = hash(i);
+          float b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0));
+          float d = hash(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+        }
+
+        float fbmLow(vec2 p) {
+          float v = 0.0;
+          v += 0.58 * vnoise(p);
+          v += 0.29 * vnoise(p * 2.13 + 3.1);
+          v += 0.13 * vnoise(p * 4.27 + 7.4);
+          return v;
+        }
+
+        float smax(float a, float b, float k) {
+          float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+          return mix(a, b, h) + k * h * (1.0 - h);
+        }
+
+        vec2 coverUv(vec2 uv, float canvasAsp, float texAsp, float zoom, vec2 shift) {
+          vec2 sc = vec2(1.0);
+          if (canvasAsp > texAsp) {
+            sc.y = texAsp / canvasAsp;
+          } else {
+            sc.x = canvasAsp / texAsp;
+          }
+          vec2 c = (uv - 0.5) * sc / zoom + 0.5 + shift;
+          return clamp(c, 0.001, 0.999);
+        }
+
+        void main() {
+          float aspect = uRes.x / max(1.0, uRes.y);
+          vec2 p = vec2((vUv.x - 0.5) * aspect, vUv.y - 0.5);
+
+          // 1. Signed Hole Field (positive where paper is torn away)
+          float dRaw = -4.0;
+
+          if (uMode < 0.5) {
+            // Hero base hole: centred at (0, -0.03), radius 0.235 * uOpen, squeezed 14% horizontally
+            if (uOpen > 0.001) {
+              vec2 c0 = vec2(0.0, -0.03);
+              vec2 q = vec2((p.x - c0.x) / 0.86, p.y - c0.y);
+              float bNoise = (fbmLow(q * 3.2 + 1.9) * 2.0 - 1.0) * 0.08 * smoothstep(0.0, 0.35, uOpen);
+              dRaw = (0.235 * uOpen + bNoise) - length(q);
+            }
+          } else {
+            // Night band slanted vertical split around ~60% across, sweeping in from the right
+            if (uOpen > 0.001) {
+              float splitX = mix(0.68 * aspect, 0.10 * aspect, uOpen);
+              float lNoise = (fbmLow(vec2(p.y * 2.35 + 1.4, 3.9)) * 2.0 - 1.0) * 0.17;
+              float lineX = splitX + 0.075 * p.y + lNoise;
+              dRaw = p.x - lineX;
+            }
+          }
+
+          // Up to 18 cursor tears
+          for (int i = 0; i < 18; i++) {
+            vec4 tr = uTears[i];
+            if (tr.z > 0.0005) {
+              float dt = tr.z - length(p - tr.xy);
+              dRaw = smax(dRaw, dt, 0.045);
+            }
+          }
+
+          // Live cursor tear circle
+          if (uCursor.z > 0.0005) {
+            float dc = uCursor.z - length(p - uCursor.xy);
+            dRaw = smax(dRaw, dc, 0.045);
+          }
+
+          // Three octaves of ragged torn-paper edge noise
+          float eNoise = (vnoise(p * 13.0) * 2.0 - 1.0) * 0.05
+                       + (vnoise(p * 42.0) * 2.0 - 1.0) * 0.022
+                       + (vnoise(p * 120.0) * 2.0 - 1.0) * 0.006;
+          float d = dRaw + eNoise;
+
+          // 2. Sample Sky ("Paper") and Underneath (Painting or Starry Night)
+          float drift = sin(uTime * 0.0523598) * 0.012;
+          vec2 flow = (vec2(
+            vnoise(p * 2.1 + vec2(uTime * 0.025, 0.0)),
+            vnoise(p * 2.1 + vec2(4.7, -uTime * 0.022))
+          ) - 0.5) * 0.006;
+
+          vec2 skyShift = vec2(drift, 0.0) + flow + uPtr * 0.006;
+          vec2 skyUv = coverUv(vUv, aspect, uSkyAspect, 1.06, skyShift);
+          vec3 skyCol = texture2D(uSky, skyUv).rgb;
+
+          vec2 underShift = -uPtr * 0.016;
+          vec2 underUv = coverUv(vUv, aspect, uUnderAspect, 1.10, underShift);
+          vec3 underCol = texture2D(uUnder, underUv).rgb;
+
+          // 3. Paper Core, Lifted Lip & Inner Rim Shadow
+          float aa = 1.6 / max(300.0, uRes.y);
+          float holeMask = smoothstep(-aa, aa, d);
+          float outD = max(0.0, -d);
+
+          // Variable white torn-paper core width (0.007 .. 0.023)
+          float coreW = mix(0.007, 0.023, vnoise(p * 18.5 + 6.1));
+          float coreMask = (1.0 - holeMask) * (1.0 - smoothstep(coreW - aa, coreW + aa, outD));
+
+          // Lifted paper lip outside core: darkened up to 13% over 0.05 band + thin highlight
+          float lipD = max(0.0, outD - coreW);
+          float lipBand = (1.0 - smoothstep(0.0, 0.05, lipD)) * smoothstep(0.0, 0.005, lipD);
+          float lipHi = 0.032 * exp(-lipD * 260.0);
+          vec3 litSky = skyCol * (1.0 - 0.13 * lipBand) + lipHi;
+
+          // Off-white fibrous paper core (#fbfaf6), darkening slightly right at the hole rim
+          float fibre = (vnoise(p * 185.0) - 0.5) * 0.045;
+          float rimDark = mix(0.89, 1.0, smoothstep(0.0, coreW * 0.5, outD));
+          vec3 paperCoreCol = (vec3(0.984, 0.980, 0.965) + fibre) * rimDark;
+
+          // Inside the hole: darkened to 42% at rim, reaching 100% brightness 0.075 units in
+          float innerShadow = mix(0.42, 1.0, smoothstep(0.0, 0.075, max(0.0, d)));
+          vec3 holeCol = underCol * innerShadow;
+
+          vec3 col = mix(litSky, paperCoreCol, clamp(coreMask / max(0.0001, 1.0 - holeMask), 0.0, 1.0));
+          col = mix(col, holeCol, holeMask);
+
+          // 4. Painted Hand Draped Over Bottom Torn Edge (Hero only)
+          if (uHasHand > 0.5 && uOpen > 0.46) {
+            float handProg = smoothstep(0.48, 0.96, uOpen);
+            float drop = (1.0 - handProg) * 0.05;
+            vec2 hCenter = vec2(0.045, -0.195 + drop);
+
+            // Soft offset shadow (42%) cast by fingers onto intact paper outside the hole
+            vec2 shCenter = hCenter + vec2(0.015, -0.020);
+            vec2 shUv = (p - shCenter) / 0.5 + 0.5;
+            if (shUv.x > 0.01 && shUv.x < 0.99 && shUv.y > 0.01 && shUv.y < 0.99) {
+              float sA = (
+                texture2D(uHand, clamp(shUv + vec2(0.014, 0.0), 0.002, 0.998)).a +
+                texture2D(uHand, clamp(shUv - vec2(0.014, 0.0), 0.002, 0.998)).a +
+                texture2D(uHand, clamp(shUv + vec2(0.0, 0.014), 0.002, 0.998)).a +
+                texture2D(uHand, clamp(shUv - vec2(0.0, 0.014), 0.002, 0.998)).a
+              ) * 0.25;
+              float shWrist = smoothstep(0.10, 0.58, length(vec2(1.0 - shUv.x, 1.0 - shUv.y)));
+              float paperShadow = sA * shWrist * handProg * (1.0 - holeMask) * 0.42;
+              col *= (1.0 - paperShadow);
+            }
+
+            // Hand sprite itself
+            vec2 hUv = (p - hCenter) / 0.5 + 0.5;
+            if (hUv.x > 0.002 && hUv.x < 0.998 && hUv.y > 0.002 && hUv.y < 0.998) {
+              vec4 hSample = texture2D(uHand, hUv);
+              // Top-right wrist corner + PNG border feather so it melts cleanly into the painting
+              float wristDist = length(vec2(1.0 - hUv.x, 1.0 - hUv.y));
+              float edgeFeather = smoothstep(0.99, 0.85, hUv.x) * smoothstep(0.99, 0.84, hUv.y);
+              float wristFade = smoothstep(0.12, 0.60, wristDist) * edgeFeather;
+              float hAlpha = hSample.a * wristFade * handProg;
+
+              // Shaded to 62% inside the hole, 100% fully lit outside over the paper
+              float hLight = mix(1.0, 0.62, smoothstep(-0.018, 0.028, d));
+              col = mix(col, hSample.rgb * hLight, hAlpha);
+            }
+          }
+
+          // 5. Animated Film Grain (+/- 0.9%)
+          float grain = (hash(gl_FragCoord.xy + fract(uTime * 0.73) * 1000.0) * 2.0 - 1.0) * 0.009;
+          col = clamp(col + grain, 0.0, 1.0);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compileShader(gl, type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          gl.deleteShader(sh);
+          return null;
+        }
+        return sh;
+      }
+
+      function createTexture(gl, img) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        return tex;
+      }
+
+      function createWhitePixelTexture(gl) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          1,
+          1,
+          0,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          new Uint8Array([0, 0, 0, 0])
+        );
+        return tex;
+      }
+
+      // Quartic ease-out with slight overshoot for base hole opening
+      function easeOpenOvershoot(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        const q = 1 - Math.pow(1 - t, 4);
+        const bump = Math.sin(t * Math.PI) * 0.065 * (1 - t * 0.4);
+        return q + bump;
+      }
+
+      function initTearInstance(opts) {
+        const canvas = opts.canvas;
+        if (!canvas) return null;
+        const gl =
+          canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false }) ||
+          canvas.getContext('experimental-webgl');
+        if (!gl) return null;
+
+        const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
+        if (!vs || !fs) return null;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+          gl.STATIC_DRAW
+        );
+        const aPos = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        const locs = {
+          uSky: gl.getUniformLocation(prog, 'uSky'),
+          uUnder: gl.getUniformLocation(prog, 'uUnder'),
+          uHand: gl.getUniformLocation(prog, 'uHand'),
+          uRes: gl.getUniformLocation(prog, 'uRes'),
+          uSkyAspect: gl.getUniformLocation(prog, 'uSkyAspect'),
+          uUnderAspect: gl.getUniformLocation(prog, 'uUnderAspect'),
+          uTime: gl.getUniformLocation(prog, 'uTime'),
+          uOpen: gl.getUniformLocation(prog, 'uOpen'),
+          uMode: gl.getUniformLocation(prog, 'uMode'),
+          uHasHand: gl.getUniformLocation(prog, 'uHasHand'),
+          uPtr: gl.getUniformLocation(prog, 'uPtr'),
+          uCursor: gl.getUniformLocation(prog, 'uCursor'),
+          uTears: gl.getUniformLocation(prog, 'uTears[0]')
+        };
+
+        const emptyTex = createWhitePixelTexture(gl);
+
+        const inst = {
+          canvas,
+          gl,
+          prog,
+          locs,
+          mode: opts.mode,
+          hasHand: opts.hasHand ? 1 : 0,
+          tearLife: opts.tearLife || 2.8,
+          ready: false,
+          onScreen: true,
+          openStartTime: -1,
+          texSky: emptyTex,
+          texUnder: emptyTex,
+          texHand: emptyTex,
+          skyAspect: 16 / 9,
+          underAspect: 16 / 9,
+          ptrTarget: [0, 0],
+          ptrCur: [0, 0],
+          cursorPos: [0, 0],
+          cursorInside: false,
+          cursorR: 0,
+          lastDropPos: null,
+          tears: [],
+          tearUniformBuf: new Float32Array(18 * 4),
+          needsStaticDraw: true
+        };
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(1, Math.round(rect.width * dpr));
+          const h = Math.max(1, Math.round(rect.height * dpr));
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+            inst.needsStaticDraw = true;
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        if ('IntersectionObserver' in window) {
+          const visIO = new IntersectionObserver(
+            (entries) => {
+              inst.onScreen = entries.some((e) => e.isIntersecting);
+            },
+            { threshold: 0.01 }
+          );
+          visIO.observe(canvas);
+        }
+
+        function eventToP(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const ux = (clientX - rect.left) / Math.max(1, rect.width);
+          const uy = 1.0 - (clientY - rect.top) / Math.max(1, rect.height);
+          const aspect = rect.width / Math.max(1, rect.height);
+          return {
+            px: (ux - 0.5) * aspect,
+            py: uy - 0.5,
+            nx: ux * 2 - 1,
+            ny: uy * 2 - 1
+          };
+        }
+
+        function spawnTear(px, py, maxR, life) {
+          if (reducedMotion) return;
+          const item = { x: px, y: py, maxR, born: performance.now() / 1000, life };
+          if (inst.tears.length >= 18) {
+            inst.tears.shift();
+          }
+          inst.tears.push(item);
+        }
+
+        const container = opts.eventTarget || canvas;
+
+        container.addEventListener('pointermove', (e) => {
+          if (reducedMotion) return;
+          const pt = eventToP(e.clientX, e.clientY);
+          inst.ptrTarget[0] = pt.nx;
+          inst.ptrTarget[1] = pt.ny;
+          inst.cursorPos[0] = pt.px;
+          inst.cursorPos[1] = pt.py;
+          inst.cursorInside = true;
+
+          if (opts.onFirstMove) opts.onFirstMove();
+
+          if (!inst.lastDropPos) {
+            inst.lastDropPos = [pt.px, pt.py];
+            spawnTear(pt.px, pt.py, 0.085 + Math.random() * 0.03, inst.tearLife);
+          } else {
+            const dx = pt.px - inst.lastDropPos[0];
+            const dy = pt.py - inst.lastDropPos[1];
+            if (Math.hypot(dx, dy) >= 0.055) {
+              inst.lastDropPos[0] = pt.px;
+              inst.lastDropPos[1] = pt.py;
+              spawnTear(pt.px, pt.py, 0.085 + Math.random() * 0.03, inst.tearLife);
+            }
+          }
+        });
+
+        container.addEventListener('pointerleave', () => {
+          inst.cursorInside = false;
+          inst.ptrTarget[0] = 0;
+          inst.ptrTarget[1] = 0;
+          inst.lastDropPos = null;
+        });
+
+        container.addEventListener('pointerdown', (e) => {
+          if (reducedMotion) return;
+          if (e.target.closest && e.target.closest('a, button')) return;
+          const pt = eventToP(e.clientX, e.clientY);
+          inst.cursorPos[0] = pt.px;
+          inst.cursorPos[1] = pt.py;
+          inst.cursorInside = true;
+          if (opts.onFirstMove) opts.onFirstMove();
+          spawnTear(pt.px, pt.py, 0.17, 4.2);
+        });
+
+        inst.setTextures = function (skyImg, underImg, handImg) {
+          inst.texSky = createTexture(gl, skyImg);
+          inst.skyAspect = skyImg.naturalWidth / Math.max(1, skyImg.naturalHeight);
+          inst.texUnder = createTexture(gl, underImg);
+          inst.underAspect = underImg.naturalWidth / Math.max(1, underImg.naturalHeight);
+          if (handImg) {
+            inst.texHand = createTexture(gl, handImg);
+          }
+          inst.ready = true;
+          inst.openStartTime = performance.now() / 1000 + 0.35;
+          inst.needsStaticDraw = true;
+        };
+
+        inst.draw = function (nowSec, dt) {
+          if (!inst.ready || !inst.onScreen) return;
+          if (reducedMotion && !inst.needsStaticDraw) return;
+
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.useProgram(prog);
+
+          // Opening progression
+          let openVal = 1;
+          if (!reducedMotion) {
+            if (nowSec < inst.openStartTime) {
+              openVal = 0;
+            } else {
+              const t = Math.min(1, (nowSec - inst.openStartTime) / 1.5);
+              openVal = easeOpenOvershoot(t);
+            }
+          }
+
+          // Smooth pointer & live cursor circle
+          const lerpK = Math.min(1, dt * 8);
+          inst.ptrCur[0] += (inst.ptrTarget[0] - inst.ptrCur[0]) * lerpK;
+          inst.ptrCur[1] += (inst.ptrTarget[1] - inst.ptrCur[1]) * lerpK;
+          const targetCR = inst.cursorInside && !reducedMotion ? 0.075 : 0;
+          inst.cursorR += (targetCR - inst.cursorR) * Math.min(1, dt * 14);
+
+          // Update active tears
+          inst.tearUniformBuf.fill(0);
+          for (let i = inst.tears.length - 1; i >= 0; i--) {
+            const tr = inst.tears[i];
+            const age = (nowSec - tr.born) / tr.life;
+            if (age >= 1) {
+              inst.tears.splice(i, 1);
+            }
+          }
+          for (let i = 0; i < inst.tears.length && i < 18; i++) {
+            const tr = inst.tears[i];
+            const age = Math.max(0, Math.min(1, (nowSec - tr.born) / tr.life));
+            // Grow in over first 7% of life, shrink away with smoothstep over remaining life
+            let scale;
+            if (age < 0.07) {
+              const g = age / 0.07;
+              scale = g * g * (3 - 2 * g);
+            } else {
+              const s = 1 - (age - 0.07) / 0.93;
+              scale = s * s * (3 - 2 * s);
+            }
+            const base = i * 4;
+            inst.tearUniformBuf[base] = tr.x;
+            inst.tearUniformBuf[base + 1] = tr.y;
+            inst.tearUniformBuf[base + 2] = tr.maxR * scale;
+            inst.tearUniformBuf[base + 3] = 0;
+          }
+
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, inst.texSky);
+          gl.uniform1i(locs.uSky, 0);
+
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, inst.texUnder);
+          gl.uniform1i(locs.uUnder, 1);
+
+          gl.activeTexture(gl.TEXTURE2);
+          gl.bindTexture(gl.TEXTURE_2D, inst.texHand);
+          gl.uniform1i(locs.uHand, 2);
+
+          gl.uniform2f(locs.uRes, canvas.width, canvas.height);
+          gl.uniform1f(locs.uSkyAspect, inst.skyAspect);
+          gl.uniform1f(locs.uUnderAspect, inst.underAspect);
+          gl.uniform1f(locs.uTime, reducedMotion ? 0 : nowSec);
+          gl.uniform1f(locs.uOpen, openVal);
+          gl.uniform1f(locs.uMode, inst.mode);
+          gl.uniform1f(locs.uHasHand, inst.hasHand);
+          gl.uniform2f(locs.uPtr, reducedMotion ? 0 : inst.ptrCur[0], reducedMotion ? 0 : inst.ptrCur[1]);
+          gl.uniform3f(locs.uCursor, inst.cursorPos[0], inst.cursorPos[1], inst.cursorR);
+          gl.uniform4fv(locs.uTears, inst.tearUniformBuf);
+
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+          inst.needsStaticDraw = false;
+        };
+
+        return inst;
+      }
+
+      const tearHint = document.getElementById('tearHint');
+      let hintDismissed = false;
+      function dismissHint() {
+        if (hintDismissed) return;
+        hintDismissed = true;
+        if (tearHint) tearHint.classList.add('is-hidden');
+      }
+
+      const heroTear = initTearInstance({
+        canvas: document.getElementById('heroCanvas'),
+        eventTarget: document.getElementById('heroSection'),
+        mode: 0,
+        hasHand: true,
+        tearLife: 2.8,
+        onFirstMove: dismissHint
+      });
+
+      const nightTear = initTearInstance({
+        canvas: document.getElementById('nightCanvas'),
+        eventTarget: document.getElementById('nightSection'),
+        mode: 1,
+        hasHand: false,
+        tearLife: 3.6
+      });
+
+      // Load textures asynchronously
+      if (heroTear || nightTear) {
+        const skyP = loadImage(URLS.sky);
+        if (heroTear) {
+          Promise.all([skyP, loadImage(URLS.painting), loadImage(URLS.hand)])
+            .then(([skyImg, paintImg, handImg]) => {
+              heroTear.setTextures(skyImg, paintImg, handImg);
+            })
+            .catch(() => {});
+        }
+        if (nightTear) {
+          Promise.all([skyP, loadImage(URLS.stars)])
+            .then(([skyImg, starsImg]) => {
+              nightTear.setTextures(skyImg, starsImg, null);
+            })
+            .catch(() => {});
+        }
+      }
+
+      // ============================================================
+      // 6. MAIN ANIMATION LOOP (Shaders + Tab Progress Bar)
+      // ============================================================
+      let prevTime = performance.now() / 1000;
+
+      function tick(nowMs) {
+        requestAnimationFrame(tick);
+        const nowSec = nowMs / 1000;
+        const dt = Math.min(0.1, Math.max(0.001, nowSec - prevTime));
+        prevTime = nowSec;
+
+        if (heroTear) heroTear.draw(nowSec, dt);
+        if (nightTear) nightTear.draw(nowSec, dt);
+
+        if (autoAdvanceEnabled && !tabPaused && !reducedMotion) {
+          tabElapsed += dt;
+          const p = Math.min(1, tabElapsed / TAB_DURATION);
+          tabProgressFill.style.transform = `scaleX(${p})`;
+          if (tabElapsed >= TAB_DURATION) {
+            tabElapsed = 0;
+            selectTab((activeTab + 1) % TAB_DATA.length, false);
+          }
+        }
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
