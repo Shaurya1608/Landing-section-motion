@@ -133,7 +133,7 @@ export default function VeraneStory() {
     const syncVideoMotion = () => {
       reducedMotion = motionQuery.matches;
       layoutDirty = true;
-      if (reducedMotion) {
+      if (reducedMotion || !VERANE_ASSETS.heroVideoUrl) {
         heroVid.pause();
         heroVid.classList.remove('on');
       } else {
@@ -142,7 +142,7 @@ export default function VeraneStory() {
     };
 
     const onVidPlaying = () => {
-      if (!reducedMotion) heroVid.classList.add('on');
+      if (!reducedMotion && VERANE_ASSETS.heroVideoUrl) heroVid.classList.add('on');
     };
 
     heroVid.addEventListener('playing', onVidPlaying);
@@ -153,8 +153,8 @@ export default function VeraneStory() {
     }
     syncVideoMotion();
 
-    // 2. Pre-bake Tower Strip Canvas once heroImg loads
-    let towerBaked = towerCv.dataset.baked === '1';
+    // 2. Pre-bake Tower Strip Canvas once heroImg loads (invalidated whenever heroPlateUrl changes)
+    let towerBaked = towerCv.dataset.bakedSrc === VERANE_ASSETS.heroPlateUrl;
 
     const bakeTowerCanvas = () => {
       if (disposed || towerBaked || !heroImg.complete || !heroImg.naturalWidth) return;
@@ -170,18 +170,28 @@ export default function VeraneStory() {
         if (!mk) return;
 
         const pts: [number, number][] = [
-          [978, 1222],
-          [986, 1150],
-          [990, 700],
-          [994, 420],
-          [990, 340],
-          [994, 316],
-          [1054, 316],
-          [1058, 340],
-          [1062, 420],
-          [1065, 1000],
-          [1068, 1200],
-          [1074, 1222],
+          [942, 1200],
+          [948, 980],
+          [953, 840],
+          [957, 700],
+          [963, 560],
+          [968, 440],
+          [977, 360],
+          [987, 310],
+          [1012, 280],
+          [1014, 220],
+          [1021, 140],
+          [1029, 140],
+          [1032, 220],
+          [1034, 280],
+          [1059, 310],
+          [1069, 360],
+          [1077, 440],
+          [1083, 560],
+          [1089, 700],
+          [1095, 840],
+          [1100, 980],
+          [1106, 1200],
         ];
         mk.fillStyle = '#ffffff';
         mk.beginPath();
@@ -193,9 +203,9 @@ export default function VeraneStory() {
         mk.fill();
 
         mk.save();
-        mk.filter = 'blur(14px)';
+        mk.filter = 'blur(12px)';
         mk.beginPath();
-        mk.ellipse(1024 - TOWER_X0, 322, 62, 38, 0, 0, Math.PI * 2);
+        mk.ellipse(1024 - TOWER_X0, 315, 44, 26, 0, 0, Math.PI * 2);
         mk.fill();
         mk.restore();
 
@@ -216,7 +226,7 @@ export default function VeraneStory() {
         tCtx.drawImage(maskCv, 0, 0);
         tCtx.globalCompositeOperation = 'source-over';
         towerBaked = true;
-        towerCv.dataset.baked = '1';
+        towerCv.dataset.bakedSrc = VERANE_ASSETS.heroPlateUrl;
         layoutDirty = true;
       } catch {
         // Fallback silently if image hasn't decoded cleanly
@@ -230,7 +240,7 @@ export default function VeraneStory() {
     }
 
     // 3. Load & Chroma-Key Room Plate + Pre-bake 86%->100% bottom fade into alpha
-    let roomKeyed = roomCv.dataset.keyed === '1';
+    let roomKeyed = roomCv.dataset.keyedSrc === VERANE_ASSETS.roomPlateUrl;
     const roomImg = new Image();
     roomImg.crossOrigin = 'anonymous';
     if (!roomKeyed) {
@@ -273,7 +283,7 @@ export default function VeraneStory() {
           }
           ctx.putImageData(imgData, 0, 0);
           roomKeyed = true;
-          roomCv.dataset.keyed = '1';
+          roomCv.dataset.keyedSrc = VERANE_ASSETS.roomPlateUrl;
           layoutDirty = true;
         } catch {
           roomKeyed = false;
@@ -379,10 +389,10 @@ export default function VeraneStory() {
       roomEl.style.height = `${ph}px`;
 
       L.g = {
-        x: ox + 1025 * sc,
-        y: oy + 561.5 * sc,
-        w: 1004 * sc,
-        h: 773 * sc,
+        x: ox + 1023 * sc,
+        y: oy + 510 * sc,
+        w: 874 * sc,
+        h: 820 * sc,
       };
       L.sEnd = phone ? Math.min(1, (0.92 * W) / L.g.w) : 1;
 
@@ -466,11 +476,11 @@ export default function VeraneStory() {
         L.paraBaseY = H - 0.045 * H - paraEl.offsetHeight;
       }
 
-      // Headline "SKYLINE" & Script "Invest in"
-      const mSky = measureInk(mCtx, 'SKYLINE', '330 100px Outfit, sans-serif');
+      // Headline "HORIZON" & Script "Own the"
+      const mSky = measureInk(mCtx, 'HORIZON', '330 100px Outfit, sans-serif');
       const mCap = measureInk(mCtx, 'H', '330 100px Outfit, sans-serif');
       const capAsc100 = mCap.aAsc > 10 ? mCap.aAsc : mSky.aAsc;
-      const mScr = measureInk(mCtx, 'Invest in', '400 100px "Pinyon Script", cursive');
+      const mScr = measureInk(mCtx, 'Own the', '400 100px "Pinyon Script", cursive');
 
       if (!phone) {
         let wordW = (W * 1303) / 1440;
@@ -663,7 +673,7 @@ export default function VeraneStory() {
         const spanPlate = (1235 - 175) * sc;
         L.sEnd = Math.min(1, (0.92 * W) / L.g.w, availBand / spanPlate);
 
-        const gyTarget = Math.min(L.g.y, botClearY - (1235 - 561.5) * sc * L.sEnd);
+        const gyTarget = Math.min(L.g.y, botClearY - (1235 - 510) * sc * L.sEnd);
         const gyMin = topClearY + (L.g.h * L.sEnd) / 2;
         L.gyEnd = Math.max(gyMin, gyTarget);
       }
@@ -966,7 +976,7 @@ export default function VeraneStory() {
           {/* 2.2 Headline Layer */}
           <div className="t-layer" id="head" ref={headRef}>
             <span id="word" ref={wordRef}>
-              SKYLINE
+              HORIZON
             </span>
           </div>
 
@@ -977,7 +987,7 @@ export default function VeraneStory() {
 
           {/* 2.4 Script Layer */}
           <span className="t-layer" id="script" ref={scriptRef}>
-            Invest in
+            Own the
           </span>
 
           {/* 2.5 Phone Bottom Gradient Scrim */}
@@ -1005,9 +1015,9 @@ export default function VeraneStory() {
               </svg>
             </div>
             <div className="build-txt">
-              Shape Your
+              Tour the
               <br />
-              Future.
+              Estates.
             </div>
           </div>
 

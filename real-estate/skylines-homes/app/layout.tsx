@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Verane — Invest in Skyline',
+  title: 'Aurelia — Own the Horizon',
   description:
-    'Discover remarkable homes and towers set over a calm lit harbor, from quiet garden villas to lofty sky suites with sweeping views.',
+    'Curated architectural residences perched above the harbor, from cantilevered cliff villas to glass-crowned sky suites.',
 };
 
 export default function RootLayout({
@@ -18,6 +18,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://images.higgs.ai" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+        />
       </head>
       <body>{children}</body>
     </html>

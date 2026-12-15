@@ -31,7 +31,7 @@ const PropertyCard = forwardRef<HTMLElement, PropertyCardProps>(function Propert
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
               d="M2 12V7.5C2 6.7 2.7 6 3.5 6H12.5C13.3 6 14 6.7 14 7.5V12M2 10H14M4 6V4.5C4 3.9 4.4 3.5 5 3.5H11C11.6 3.5 12 3.9 12 4.5V6"
-              stroke="#9c9bb0"
+              stroke="#9f8d77"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -43,7 +43,7 @@ const PropertyCard = forwardRef<HTMLElement, PropertyCardProps>(function Propert
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
               d="M2.5 8.5H13.5V10C13.5 11.7 12.2 13 10.5 13H5.5C3.8 13 2.5 11.7 2.5 10V8.5ZM4 8.5V4.5C4 3.7 4.7 3 5.5 3C6.3 3 7 3.7 7 4.5"
-              stroke="#9c9bb0"
+              stroke="#9f8d77"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -55,7 +55,7 @@ const PropertyCard = forwardRef<HTMLElement, PropertyCardProps>(function Propert
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
               d="M2.5 7.2L8 2.5L13.5 7.2V13C13.5 13.3 13.3 13.5 13 13.5H3C2.7 13.5 2.5 13.3 2.5 13V7.2Z"
-              stroke="#9c9bb0"
+              stroke="#9f8d77"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"

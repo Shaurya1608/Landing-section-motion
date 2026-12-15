@@ -21,7 +21,7 @@ export default function NavHeader({
   return (
     <header className="nav" id="navHeader" ref={headerRef}>
       <a href="#story" className="nav-logo" id="navLogo" ref={logoRef}>
-        VERANE
+        AURELIA
       </a>
       <nav className="pill" id="navPill" ref={pillRef} aria-label="Primary">
         {NAV_LINKS.map((item) => (
@@ -40,8 +40,8 @@ export default function NavHeader({
         </svg>
         Eng
       </span>
-      <a href="#story" className="nav-signup" id="navSignup" ref={signupRef}>
-        Sign up
+      <a href="#inquire" className="nav-signup" id="navSignup" ref={signupRef}>
+        Private Access
       </a>
     </header>
   );
